@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tienda | Veterinaria La Liebre y la Tortuga</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                "colors": {
+                    "tertiary-fixed": "#e4eb51",
+                    "surface-dim": "#dad9e2",
+                    "primary-fixed": "#eaddff",
+                    "on-tertiary-fixed-variant": "#474a00",
+                    "on-surface": "#1a1b22",
+                    "outline-variant": "#cbc3d3",
+                    "inverse-primary": "#d2bcff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#675299",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e3e1eb",
+                    "surface-container": "#efedf6",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e3e1eb",
+                    "surface-container-high": "#e9e7f1",
+                    "on-secondary-fixed": "#220852",
+                    "primary-fixed-dim": "#d2bcff",
+                    "surface-tint": "#6b4cac",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed": "#25005a",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#533392",
+                    "on-surface-variant": "#494551",
+                    "surface-bright": "#fbf8ff",
+                    "surface": "#fbf8ff",
+                    "secondary-container": "#c6affe",
+                    "inverse-surface": "#2f3037",
+                    "background": "#fbf8ff",
+                    "on-background": "#1a1b22",
+                    "on-error": "#ffffff",
+                    "primary-container": "#a585e9",
+                    "inverse-on-surface": "#f1eff9",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#e9ddff",
+                    "on-tertiary-container": "#2f3100",
+                    "on-secondary-fixed-variant": "#4f3a7f",
+                    "secondary-fixed-dim": "#d0bcff",
+                    "outline": "#7b7582",
+                    "on-tertiary-fixed": "#1c1d00",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#3a1679",
+                    "primary": "#6b4cac",
+                    "on-secondary-container": "#533f84",
+                    "tertiary-container": "#979d00",
+                    "tertiary-fixed-dim": "#c7ce36",
+                    "tertiary": "#5f6300",
+                    "surface-container-low": "#f4f2fc"
+                },
+                "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "16px",
+                    "xl": "24px",
+                    "full": "9999px"
+                },
+                "spacing": {
+                    "gutter": "24px",
+                    "md": "24px",
+                    "margin-mobile": "16px",
+                    "xl": "80px",
+                    "base": "8px",
+                    "max-width": "1200px",
+                    "sm": "12px",
+                    "lg": "48px",
+                    "xs": "4px"
+                },
+                "fontFamily": {
+                    "headline-md": ["Montserrat"],
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Montserrat"],
+                    "headline-lg": ["Montserrat"],
+                    "headline-xl": ["Montserrat"],
+                    "caption": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"]
+                },
+                "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                }
+            }
+        }
+    }
+</script>
+<style>
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        display: inline-block;
+        vertical-align: middle;
+    }
+    .soft-shadow {
+        box-shadow: 0px 4px 20px rgba(165, 133, 233, 0.08);
+    }
+    .soft-shadow-hover:hover {
+        box-shadow: 0px 10px 30px rgba(165, 133, 233, 0.12);
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .glass-nav {
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+    html {
+        scroll-behavior: smooth;
+    }
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container">
+
+<!-- Navbar inyectado desde js/componentes.js -->
+<div id="navbar-placeholder"></div>
+
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative h-[400px] flex items-center overflow-hidden bg-primary/10">
+    <div class="absolute inset-0 z-0">
+        <img alt="Tienda Veterinaria" class="w-full h-full object-cover opacity-60" src="https://lh3.googleusercontent.com/aida/ADBb0ui-pcUae23QeHSfCsOktXmAHByk7m2I-EVtjOSBcNQC2G3wUzhaV7J83vzLJNxk9LlfAJ2MTO6c92iq1FP3A_cquYbDn1i1_CgxsepqvhMQPsTKhZGrsQG15BiDNM_g8A3puv4W-GyToAkKytz-ZeqniL7Ba2VJHsb9zJSY__wGqEg5OiYOcKHsP3sjFgJH1Jedy2ay3a7CDxx-hc0_VzwY8uKNmmyr0kKJJeCnDs35kJYhzhFZwWWuEZo"/>
+        <div class="absolute inset-0 bg-gradient-to-r from-background via-background/40 to-transparent"></div>
+    </div>
+    <div class="relative z-10 max-w-max-width mx-auto px-margin-mobile md:px-lg w-full">
+        <div class="max-w-2xl">
+            <span class="inline-block px-sm py-xs bg-tertiary-fixed text-on-tertiary-fixed font-label-md rounded-full mb-md">
+                Todo para tu mascota
+            </span>
+            <h1 class="font-headline-xl text-headline-xl text-primary mb-md">Nuestra Tienda Boutique</h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant mb-lg">
+                Seleccionamos cuidadosamente cada producto para garantizar la salud y felicidad de tus compañeros. Desde nutrición premium hasta accesorios de diseño.
+            </p>
+            <div class="flex gap-md">
+                <a class="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md shadow-sm hover:opacity-90 transition-opacity" href="#comida">Ver Comida</a>
+                <a class="bg-surface-container-high text-on-surface px-lg py-sm rounded-lg font-label-md border border-outline-variant hover:bg-surface-variant transition-colors" href="#accesorios">Accesorios</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Category Shortcuts (Sticky-ish Nav) -->
+<nav class="bg-surface-container-low border-y border-outline-variant/30 sticky top-20 z-40 overflow-x-auto hide-scrollbar">
+    <div class="max-w-max-width mx-auto px-margin-mobile md:px-lg py-md flex gap-lg whitespace-nowrap">
+        <a class="flex items-center gap-xs text-primary font-label-md hover:underline decoration-2 underline-offset-4" href="#comida">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">restaurant</span> Comida Balanceada
+        </a>
+        <a class="flex items-center gap-xs text-on-surface-variant font-label-md hover:text-primary transition-colors" href="#accesorios">
+            <span class="material-symbols-outlined">pets</span> Accesorios
+        </a>
+        <a class="flex items-center gap-xs text-on-surface-variant font-label-md hover:text-primary transition-colors" href="#medicamentos">
+            <span class="material-symbols-outlined">medical_services</span> Medicamentos
+        </a>
+        <a class="flex items-center gap-xs text-on-surface-variant font-label-md hover:text-primary transition-colors" href="#fumigacion">
+            <span class="material-symbols-outlined">pest_control</span> Fumigación
+        </a>
+    </div>
+</nav>
+
+<!-- Comida Balanceada Section -->
+<section class="py-xl max-w-max-width mx-auto px-margin-mobile md:px-lg" id="comida">
+    <div class="flex justify-between items-end mb-lg">
+        <div>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface">Comida Balanceada</h2>
+            <p class="text-on-surface-variant mt-xs">Nutrición de grado veterinario para cada etapa.</p>
+        </div>
+        <a class="text-primary font-label-md flex items-center gap-xs hover:underline" href="#">Ver todo <span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+        <!-- Product Card 1 -->
+        <div class="bg-surface-container-lowest rounded-xl p-md soft-shadow soft-shadow-hover transition-all flex flex-col group">
+            <div class="aspect-square rounded-lg bg-surface-container mb-md overflow-hidden">
+                <img class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPfXNjmq0aYUca58w40R500cm62Zy8o7Xfx7gRZFnjNS7oOeATf5_k8P4TPjob773UuCBeVCdn7nW8y3SvM2jkdv7lIrQ0rpwFlWql4OJ8pikTi3qD21wSBYZqqu9raAqyT7CEVedWCeUk9XtPu7NXhUnCcLSONZ2_AiJVmLT523ssHTst6eXNzRDvmV0z6MlrRd4aIt_ub34u-uI2r13BZ4NGDZJ-viHwDxFzhubonwDHG_ZzZOoP4Z3bhJbV7UtM01V89FRYCJme" alt="Premium Kibble Pro"/>
+            </div>
+            <div class="flex-grow">
+                <span class="text-caption text-primary font-label-md">Perros Adultos</span>
+                <h3 class="font-headline-md text-headline-md text-on-surface mt-xs">Premium Kibble Pro</h3>
+                <p class="text-caption text-on-surface-variant line-clamp-2 mt-xs">Fórmula hipoalergénica con salmón y arroz para piel sensible.</p>
+            </div>
+            <div class="mt-lg flex items-center justify-between">
+                <span class="text-headline-md text-primary">$45.500</span>
+                <button class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center hover:bg-primary-container transition-colors">
+                    <span class="material-symbols-outlined">add_shopping_cart</span>
+                </button>
+            </div>
+        </div>
+        <!-- Product Card 2 -->
+        <div class="bg-surface-container-lowest rounded-xl p-md soft-shadow soft-shadow-hover transition-all flex flex-col group border-2 border-tertiary-fixed relative">
+            <div class="absolute top-4 right-4 z-10 bg-tertiary-fixed text-on-tertiary-fixed px-sm py-1 rounded-full text-caption font-bold">RECOMENDADO</div>
+            <div class="aspect-square rounded-lg bg-surface-container mb-md overflow-hidden">
+                <img class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1UBaYdJzvLI7I3w074z8JAkKKJBxRuqnHrhmka2r2FHi6B8Oz_wjbjXrFgJ7D9wo4dcJ0PH8w_qqX9cqeiFi4kuYXLnKZY_D97XoCm8k3d0gjjnSB_Lw2HR5JdMzM9Lg6zMpaq-hoYzqNp-YITqwQHPxhocRzs03vKE3X9DWo_XOUjR88vEloZmLKtSiyly_vO3eUBgk1Q53E4XmNIdRPBCabkQ3MRK1UREG54OSoyKuH6Bv4BykvXFKz5p-v7pz4kSAUw1YrGoUJ" alt="Feline Growth Plus"/>
+            </div>
+            <div class="flex-grow">
+                <span class="text-caption text-primary font-label-md">Gatos Cachorros</span>
+                <h3 class="font-headline-md text-headline-md text-on-surface mt-xs">Feline Growth Plus</h3>
+                <p class="text-caption text-on-surface-variant line-clamp-2 mt-xs">Enriquecido con DHA para el desarrollo cognitivo óptimo.</p>
+            </div>
+            <div class="mt-lg flex items-center justify-between">
+                <span class="text-headline-md text-primary">$32.200</span>
+                <button class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center hover:bg-primary-container transition-colors">
+                    <span class="material-symbols-outlined">add_shopping_cart</span>
+                </button>
+            </div>
+        </div>
+        <!-- Product Card 3 -->
+        <div class="bg-surface-container-lowest rounded-xl p-md soft-shadow soft-shadow-hover transition-all flex flex-col group">
+            <div class="aspect-square rounded-lg bg-surface-container mb-md overflow-hidden">
+                <img class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmQKMVKB-RHJK7oe5_JdTN-JEtm8W0P8p4E6JlVnlbCN1S42kGRrg4t16n3lEg-UHM9VZADJKHrpzHHTPiuT7hKf-L7Pz__3ZaLz-MgXLGtnP_j7oB2PQrA5bWeTYdwcqfFJrH2w0i2zO6wbz2KhCW4_8r_Q9MFjJBaOfSRPb5EJt5RYkRGV3GJbxTLBYx1bqOKKEJYi8y1G3YqLY5_d3sBOjCaJDCxTVDX21JakKjDuEi8l-MxCa2XPE1iVJ5M-E2qy-EIMMI" alt="NutriBalance Senior"/>
+            </div>
+            <div class="flex-grow">
+                <span class="text-caption text-primary font-label-md">Perros Senior</span>
+                <h3 class="font-headline-md text-headline-md text-on-surface mt-xs">NutriBalance Senior</h3>
+                <p class="text-caption text-on-surface-variant line-clamp-2 mt-xs">Bajo en calorías, rico en fibra y antioxidantes naturales.</p>
+            </div>
+            <div class="mt-lg flex items-center justify-between">
+                <span class="text-headline-md text-primary">$38.900</span>
+                <button class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center hover:bg-primary-container transition-colors">
+                    <span class="material-symbols-outlined">add_shopping_cart</span>
+                </button>
+            </div>
+        </div>
+        <!-- Product Card 4 -->
+        <div class="bg-surface-container-lowest rounded-xl p-md soft-shadow soft-shadow-hover transition-all flex flex-col group">
+            <div class="aspect-square rounded-lg bg-surface-container mb-md overflow-hidden">
+                <img class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9ZfiRqcbVJuU0qpL9r6cyn6CJ9W8hqDNsP4J4QKtLShrePF09c_b0xS48U8RUnAJzD7ExghvAPAEQ9Q4KG70RlqqDDtQiWIv5KmEdC_lkEkTUDiejg979pUdz5t9--VA_3lLpT7V-Z9yUssmY0UlejoWUDec0a5LnCDhnRRBYKSDz1YlFhJhMw2Pf3eJufm1du3GZVEDLq4j5ylAQWHQlNerXJY_JU4TVD-m6xc1en5xHiW6dSGGbhjnWTSD-5UHyFFVT4bUc0mw3" alt="Bites de Pollo Natural"/>
+            </div>
+            <div class="flex-grow">
+                <span class="text-caption text-primary font-label-md">Snacks Saludables</span>
+                <h3 class="font-headline-md text-headline-md text-on-surface mt-xs">Bites de Pollo Natural</h3>
+                <p class="text-caption text-on-surface-variant line-clamp-2 mt-xs">100% liofilizado, sin conservantes ni colorantes artificiales.</p>
+            </div>
+            <div class="mt-lg flex items-center justify-between">
+                <span class="text-headline-md text-primary">$8.500</span>
+                <button class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center hover:bg-primary-container transition-colors">
+                    <span class="material-symbols-outlined">add_shopping_cart</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Banner Ad-Hoc -->
+<section class="max-w-max-width mx-auto px-margin-mobile md:px-lg mb-xl">
+    <div class="rounded-xl overflow-hidden relative h-64 bg-secondary flex items-center px-lg">
+        <div class="absolute inset-0 z-0">
+            <img alt="Consultorio" class="w-full h-full object-cover opacity-30" src="https://lh3.googleusercontent.com/aida/ADBb0ug9bZt0GinNWkaK22qaM8myDP4TvGF9pe2CgJzPb8qvvrGYSqIubmgUKupJ9DxcpOaWkblkXySbECPU1_b89F7K7TdBKWGYBq3JP9fr-OLOOK1vORhL3TbzgXcIee2wLzdst19IsiMElbENJobMiHufa8AiXORKKHlMGqisCGVljRil_4Y_QaMg2lYchhUy2wAW0BaZA2M-sZw9_qHi4qC__A59SMJy7mPrB4NdtkY-cgZ2UB_9D_NsM1rQ"/>
+            <div class="absolute inset-0 bg-gradient-to-l from-secondary to-transparent"></div>
+        </div>
+        <div class="relative z-10 text-on-primary max-w-lg">
+            <h3 class="font-headline-lg text-headline-lg mb-xs">¿No sabes qué elegir?</h3>
+            <p class="font-body-md mb-md">Nuestros veterinarios pueden asesorarte sobre la mejor dieta para tu mascota según su peso, edad y raza.</p>
+            <button class="bg-tertiary-fixed text-on-tertiary-fixed px-lg py-sm rounded-lg font-label-md shadow-md active:scale-95 transition-all">Consultar a un Experto</button>
+        </div>
+    </div>
+</section>
+
+<!-- Accesorios Section (Bento Style) -->
+<section class="py-xl bg-surface-container-low" id="accesorios">
+    <div class="max-w-max-width mx-auto px-margin-mobile md:px-lg">
+        <div class="mb-lg">
+            <h2 class="font-headline-lg text-headline-lg text-on-surface">Accesorios &amp; Estilo</h2>
+            <p class="text-on-surface-variant mt-xs">Comodidad y diversión con los mejores diseños.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+            <!-- Big Bento Item -->
+            <div class="md:col-span-2 md:row-span-2 bg-surface rounded-xl overflow-hidden soft-shadow flex flex-col group">
+                <div class="h-80 bg-surface-container-high relative overflow-hidden">
+                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc5CH19ykVy4asHeAYikjW7I8tdDCX_y6Kh0SQ04QWCmDUE2wFRIa8r1MzIyfmJ93Lv-dLd7wTSq0G1dcXALnOZgXUukRKEqoB9oL9xX0OVEvndpuDt7ITmAlnxE2bM5AJJ5H58APQ5AOEM0qCxa3nj4ul0bErqFKpmbUnmrUbbKl4dXSJhzvZ0ho2sGEyObwlwap2md-j2BYWbvMuQ0qRaYfh8DhaOtU69vitH8UfiNIk_nOfdyUV4vllZG7bXhrMVdo4N1qxGa3Y" alt="Camas Ortopédicas Cloud"/>
+                </div>
+                <div class="p-lg flex justify-between items-center">
+                    <div>
+                        <h3 class="font-headline-md text-headline-md">Camas Ortopédicas Cloud</h3>
+                        <p class="text-on-surface-variant">Máximo confort para el descanso de tu mascota.</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="block text-headline-md text-primary">$85.000</span>
+                        <button class="mt-xs text-primary font-label-md hover:underline">Ver opciones</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Small Bento 1 -->
+            <div class="bg-surface rounded-xl p-md soft-shadow flex flex-col items-center text-center group">
+                <div class="w-32 h-32 rounded-full bg-secondary-fixed mb-md overflow-hidden p-xs">
+                    <img class="w-full h-full object-cover rounded-full group-hover:rotate-12 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhC6Szuo0fiA77xmSVkF-FGKwPvtY9vcIKBsO4LNCFq7A0_zZM_QQg4foaeioAmfYlCyBrL2Y2Nhwu9tV-ZJG7SA5tJ8v6_xLBurw73cKFLXgN3RdhNrSclj22cjtSGtT2uIfD3QaLCQaothTA_uZRIIaGrO0A0n2PqKTOqV1zyyoJMsGDApLEo_HKJXcA92xmaJH2rGYF2EwqxbhBERSZWqPCyiBATjTJMGZIclxybDLZiYm4Mh-MgRvGak4NoH10P_4FbGho1kb6" alt="Juguetes Kong"/>
+                </div>
+                <h3 class="font-label-md text-on-surface uppercase tracking-wider">Juguetes Kong</h3>
+                <p class="text-caption text-on-surface-variant mt-xs">Diversión indestructible y segura.</p>
+                <span class="text-primary font-bold mt-md text-lg">$12.500</span>
+                <button class="mt-md w-full py-2 border border-outline-variant rounded-lg font-label-md hover:bg-surface-variant transition-colors">Agregar</button>
+            </div>
+            <!-- Small Bento 2 -->
+            <div class="bg-surface rounded-xl p-md soft-shadow flex flex-col items-center text-center group">
+                <div class="w-32 h-32 rounded-full bg-primary-fixed mb-md overflow-hidden p-xs">
+                    <img class="w-full h-full object-cover rounded-full group-hover:rotate-[-12deg] transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDk0keSxeaKJr0KfWn4nbx54cfVS19kGVPddTy46fjmkfsM9w6XwuT9EnhqM_7jYbaW4nEqTGcpYstxi8QwvCmuObCHpBdIR6TSOcDr6cGeFWUZe_1jsjsDGn9PqszcEQKu6WcB0bDsqgyDeOzYmihVO8ochpedE9Mv84mb36weEUX0NbjzwJfv_QXrCY6h7kA-0-ozDNmT7AxjMe8LMLGtZZT93gcEgoWoViw9LpMyAsU_4IeDmSE91xpyz2VrUT0xAGPELlIgLMRT" alt="Pretales de Cuero Luxe"/>
+                </div>
+                <h3 class="font-label-md text-on-surface uppercase tracking-wider">Pretales de Cuero Luxe</h3>
+                <p class="text-caption text-on-surface-variant mt-xs">Elegancia y resistencia en cada paseo.</p>
+                <span class="text-primary font-bold mt-md text-lg">$28.900</span>
+                <button class="mt-md w-full py-2 border border-outline-variant rounded-lg font-label-md hover:bg-surface-variant transition-colors">Agregar</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Medicamentos Section -->
+<section class="py-xl max-w-max-width mx-auto px-margin-mobile md:px-lg" id="medicamentos">
+    <div class="flex items-center gap-md mb-lg">
+        <div class="w-12 h-12 rounded-xl bg-primary flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined">medical_services</span>
+        </div>
+        <div>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface">Farmacia Veterinaria</h2>
+            <p class="text-on-surface-variant">Medicamentos de confianza bajo supervisión profesional.</p>
+        </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+        <!-- Pharma Card 1 -->
+        <div class="flex gap-md bg-surface-container-high rounded-xl p-md items-center soft-shadow-hover transition-shadow">
+            <div class="w-24 h-24 bg-white rounded-lg flex-shrink-0 p-xs">
+                <img class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1Dnrd05Lnd9TtszGKRsEKKYuXBezz27r2svgdak87DfZsRzJUosiKE-JRcoIkuh0plTk3L5aDM8EW50Vsp3CNr2F3yuneYm1g8y7mtBlNE-lFrgkK2dQdo3vQ9HZTjDB6GRFv7cy6tlsJo5S7nOs34lhWSFmD7mqfOSjAHCaJ99Laryn9PuiFs21yZ240HVgyuE-yJw5S0vLMWfWoAsebOHhBEaG9TdcX8Os4eDsfPBaVPW6vPgImBiPfHa_kEDVQMjIGf1X1GrjP" alt="Pipeta Antiparasitaria"/>
+            </div>
+            <div class="flex-grow">
+                <h4 class="font-headline-md text-on-surface">Pipeta Antiparasitaria</h4>
+                <p class="text-caption text-on-surface-variant">Protección total por 30 días contra pulgas y garrapatas.</p>
+                <div class="mt-sm flex items-center justify-between">
+                    <span class="text-primary font-bold">$9.800</span>
+                    <button class="text-primary font-label-md border border-primary px-sm py-1 rounded-lg hover:bg-primary hover:text-on-primary transition-colors">Comprar</button>
+                </div>
+            </div>
+        </div>
+        <!-- Pharma Card 2 -->
+        <div class="flex gap-md bg-surface-container-high rounded-xl p-md items-center soft-shadow-hover transition-shadow">
+            <div class="w-24 h-24 bg-white rounded-lg flex-shrink-0 p-xs">
+                <img class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6aePKQ3VZEdrRF4ihN1UbHTqzeGZXRPuvQj60NbHWAJivC31OcRnxmDlaWSyl7RZqiJr7WQydYzk6QOFfUY7BN3c5pTi9hqHXqHeUxEvA7yZGHiH8LPUhdeo7Dud2os81WbPD_nOlF4wnj-RY5-Bfyy3aKclxa6js5QvadHsZWG0SXw3uZwcZ28Pkcf279wJD8c_S0aRSs71bpAX0vssyVEHY1xepF29VFgbqG0Uo7-ciRtk7ocO1SU85kZmuYbYIHx84Bg76OTJt" alt="Suplemento Articular"/>
+            </div>
+            <div class="flex-grow">
+                <h4 class="font-headline-md text-on-surface">Suplemento Articular</h4>
+                <p class="text-caption text-on-surface-variant">Refuerzo de glucosamina para perros con movilidad reducida.</p>
+                <div class="mt-sm flex items-center justify-between">
+                    <span class="text-primary font-bold">$22.400</span>
+                    <button class="text-primary font-label-md border border-primary px-sm py-1 rounded-lg hover:bg-primary hover:text-on-primary transition-colors">Comprar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Fumigación Section -->
+<section class="py-xl bg-surface-container-highest" id="fumigacion">
+    <div class="max-w-max-width mx-auto px-margin-mobile md:px-lg">
+        <div class="bg-surface rounded-3xl p-lg md:p-xl flex flex-col md:flex-row gap-lg items-center soft-shadow relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-tertiary-fixed/30 rounded-full blur-3xl"></div>
+            <div class="w-full md:w-1/3">
+                <img class="w-full h-auto rounded-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLjl-etWk8oKQEl5OwVOSujQG7Hz7zMTwrFvN6tyHyR3PCFCTTNIDmn6jXzo8Ndiwpdc00auXGVoj-Vdq33XdxnjzdGmrAqf1-97Qb6j9UYQnhc4WdOclinvjXjFSmIYFI_FmU7ZZPA-msJwNMd3oicbbBM3R_kbCz7ClWtjUFd2RjNTffVFn2WR-ybDKa45S9RZAIluBx6kWMbOhe64_rRroXPIoLFA1qOXOdjuQPrgWwBCCwxFLkKUDYeXZkMfypMxgCP3Y1Uea8" alt="Elementos de Fumigación"/>
+            </div>
+            <div class="w-full md:w-2/3">
+                <span class="inline-block px-sm py-1 bg-tertiary-fixed text-on-tertiary-fixed rounded-full text-caption font-bold mb-sm">HOGAR PROTEGIDO</span>
+                <h2 class="font-headline-xl text-headline-xl text-primary mb-md">Elementos de Fumigación</h2>
+                <p class="font-body-lg text-on-surface-variant mb-lg">
+                    Mantené tu casa libre de parásitos con productos de grado profesional, seguros para tus mascotas y tu familia.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                    <div class="bg-surface-container-low p-md rounded-xl border border-outline-variant/30 flex justify-between items-center group cursor-pointer hover:bg-white transition-colors">
+                        <div>
+                            <h5 class="font-label-md">Ambiental Spray (500ml)</h5>
+                            <span class="text-primary font-bold">$15.200</span>
+                        </div>
+                        <span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">shopping_bag</span>
+                    </div>
+                    <div class="bg-surface-container-low p-md rounded-xl border border-outline-variant/30 flex justify-between items-center group cursor-pointer hover:bg-white transition-colors">
+                        <div>
+                            <h5 class="font-label-md">Talco Desinfectante</h5>
+                            <span class="text-primary font-bold">$7.900</span>
+                        </div>
+                        <span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform">shopping_bag</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Final -->
+<section class="py-xl text-center">
+    <div class="max-w-2xl mx-auto px-margin-mobile">
+        <h2 class="font-headline-lg text-headline-lg mb-md">¿Buscas algo específico?</h2>
+        <p class="font-body-md text-on-surface-variant mb-lg">Traemos productos bajo pedido y realizamos envíos a domicilio en toda la ciudad.</p>
+        <div class="flex flex-col sm:flex-row gap-md justify-center">
+            <button class="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md shadow-md flex items-center justify-center gap-xs">
+                <span class="material-symbols-outlined">chat</span> Consultar Stock
+            </button>
+            <button class="bg-white text-primary border border-primary px-lg py-sm rounded-lg font-label-md flex items-center justify-center gap-xs">
+                <span class="material-symbols-outlined">location_on</span> Ver Ubicación
+            </button>
+        </div>
+    </div>
+</section>
+</main>
+
+<!-- Footer inyectado desde js/componentes.js -->
+<div id="footer-placeholder"></div>
+
+<!-- Cart Floating Action (Boutique Style) -->
+<button class="fixed bottom-8 right-8 w-16 h-16 bg-tertiary-fixed text-on-tertiary-fixed rounded-full shadow-lg flex items-center justify-center group hover:scale-110 active:scale-95 transition-all z-50">
+    <span class="material-symbols-outlined text-[32px]">shopping_cart</span>
+    <span class="absolute -top-1 -right-1 bg-error text-white text-[10px] font-bold w-6 h-6 rounded-full flex items-center justify-center border-2 border-white">2</span>
+</button>
+
+<!-- Componentes compartidos (navbar + footer) -->
+<script src="js/componentes.js"></script>
+
+<!-- Scripts propios de esta página -->
+<script>
+    // Smooth scroll for anchors
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+</body>
+</html>

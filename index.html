@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Veterinaria La Liebre y la Tortuga - Cuidado Profesional</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#cbc3d3",
+                        "secondary": "#675299",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e3e1eb",
+                        "secondary-fixed-dim": "#d0bcff",
+                        "on-surface": "#1a1b22",
+                        "on-primary-fixed": "#25005a",
+                        "primary": "#6b4cac",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#e9ddff",
+                        "surface-container-highest": "#e3e1eb",
+                        "on-secondary-fixed-variant": "#4f3a7f",
+                        "on-tertiary-fixed": "#1c1d00",
+                        "on-tertiary-container": "#2f3100",
+                        "on-secondary-container": "#533f84",
+                        "on-background": "#1a1b22",
+                        "on-secondary-fixed": "#220852",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#d2bcff",
+                        "background": "#fbf8ff",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#7b7582",
+                        "tertiary-container": "#979d00",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#dad9e2",
+                        "on-primary-container": "#3a1679",
+                        "surface": "#fbf8ff",
+                        "surface-bright": "#fbf8ff",
+                        "primary-fixed": "#eaddff",
+                        "primary-container": "#a585e9",
+                        "surface-tint": "#6b4cac",
+                        "inverse-on-surface": "#f1eff9",
+                        "secondary-container": "#c6affe",
+                        "tertiary-fixed-dim": "#c7ce36",
+                        "surface-container-low": "#f4f2fc",
+                        "surface-container": "#efedf6",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#d2bcff",
+                        "on-primary-fixed-variant": "#533392",
+                        "on-tertiary-fixed-variant": "#474a00",
+                        "surface-container-high": "#e9e7f1",
+                        "inverse-surface": "#2f3037",
+                        "tertiary": "#5f6300",
+                        "tertiary-fixed": "#e4eb51",
+                        "on-surface-variant": "#494551",
+                        "accent-yellow": "#edf459",
+                        "on-accent-yellow": "#1a1b22"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "16px",
+                        "xl": "24px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "md": "24px",
+                        "xl": "80px",
+                        "base": "8px",
+                        "sm": "12px",
+                        "lg": "48px",
+                        "max-width": "1200px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Montserrat"],
+                        "label-md": ["Inter"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "headline-md": ["Montserrat"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Montserrat"],
+                        "caption": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .soft-shadow {
+            box-shadow: 0px 4px 20px rgba(165, 133, 233, 0.08);
+        }
+
+        .soft-shadow-hover:hover {
+            box-shadow: 0px 10px 30px rgba(165, 133, 233, 0.12);
+        }
+
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container">
+
+    <!-- Navbar inyectado desde js/componentes.js -->
+    <div id="navbar-placeholder"></div>
+
+    <main class="pt-20">
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden py-xl md:py-24 bg-cover bg-center bg-no-repeat" id="inicio"
+            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC114AVzDEs-9umrVWxstq_O6y0ca8s5CPIo-EhZ4j_iDYa1T7aZLPts1aFWgesGaa6xlw4m5EFqyjza5hNXvy75WvIHpSz5gqWAZzWKRAc9eSRM0gYNyxSdap3M53_avK_Usav6JfFzt0sV1IfeHs24ViEnwSx6o4s50JP2x1taPPkqzckznd8aVSZxFBifDzlxsAcJLTJMKBQzzu1y4Ch42720Gq8GKMa-j3NHKKNa5yblWD7ZGklj_VvaJ7YbNX2_Mke_lEGQ3qC');">
+            <div class="absolute inset-0 bg-surface/80 backdrop-blur-md z-0"></div>
+            <div
+                class="max-w-max-width mx-auto px-margin-mobile md:px-lg grid grid-cols-1 lg:grid-cols-2 gap-lg items-center">
+                <div class="relative z-10 space-y-md">
+                    <div
+                        class="inline-flex items-center gap-base px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-caption">
+                        <span class="material-symbols-outlined text-[16px]">pets</span>
+                        Compromiso de 25 años
+                    </div>
+                    <h1 class="font-headline-xl text-headline-xl text-on-surface leading-tight">
+                        Cuidamos a tu mascota como parte de la <span class="text-primary">familia</span>
+                    </h1>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-[500px]">
+                        Atención veterinaria profesional, cercana y rápida en un espacio renovado diseñado para su
+                        bienestar total.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-md pt-base">
+                        <button
+                            class="bg-accent-yellow hover:brightness-105 text-on-accent-yellow px-8 py-4 rounded-lg font-label-md text-label-md flex items-center justify-center gap-base soft-shadow transition-all">
+                            <span class="material-symbols-outlined">chat</span>
+                            Reservar turno por WhatsApp
+                        </button>
+                        <button
+                            class="bg-surface border-2 border-primary-container text-primary px-8 py-4 rounded-lg font-label-md text-label-md hover:bg-primary-fixed transition-all">
+                            Ver servicios
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap gap-md pt-lg">
+                        <div class="flex items-center gap-xs text-on-surface-variant font-label-md">
+                            <span class="material-symbols-outlined text-primary"
+                                style="font-variation-settings: 'FILL' 1;">medical_services</span> Clínica
+                        </div>
+                        <div class="flex items-center gap-xs text-on-surface-variant font-label-md">
+                            <span class="material-symbols-outlined text-primary"
+                                style="font-variation-settings: 'FILL' 1;">content_cut</span> Cirugía
+                        </div>
+                        <div class="flex items-center gap-xs text-on-surface-variant font-label-md">
+                            <span class="material-symbols-outlined text-primary"
+                                style="font-variation-settings: 'FILL' 1;">vaccines</span> Farmacia
+                        </div>
+                        <div class="flex items-center gap-xs text-on-surface-variant font-label-md">
+                            <span class="material-symbols-outlined text-primary"
+                                style="font-variation-settings: 'FILL' 1;">shopping_bag</span> Accesorios
+                        </div>
+                    </div>
+                </div>
+                <div class="relative flex justify-center">
+                    <div
+                        class="relative w-full max-w-md aspect-[4/5] rounded-xl overflow-hidden soft-shadow border-4 border-white">
+                        <img alt="Fachada Veterinaria La Liebre y la Tortuga" class="w-full h-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVXC2J70YfOS1uTd_CHiFFrckJdUFaYdpLyWU53SPKgV4crU0Zvy_fiPXy29l0yZpOGlK8U7yCGTYLM-hHJRTEGwnhnMEl5iBK7fgpeNUwP7GgK8A5Yl-VLJmMEgGLcE1qV_eDXYX_1DAVDqGnJzwQUO7rHvj-VR5qjvf99lu9KUnHiyUHBph83dIkceNEUGClqhr6zegAEewB0KdHd6gNTHC2e14ePRa_esyS0XNOiE9_6n7dINfhTeVw96lmoY56wyYD_dnvW_6E" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent">
+                        </div>
+                        <div
+                            class="absolute bottom-md left-md bg-white/90 backdrop-blur px-md py-sm rounded-lg flex items-center gap-sm">
+                            <div class="bg-primary text-white p-2 rounded-full">
+                                <span class="material-symbols-outlined text-[20px]">verified</span>
+                            </div>
+                            <div>
+                                <p class="text-caption font-bold">Confianza</p>
+                                <p class="text-[10px] text-on-surface-variant">Centro Veterinario Acreditado</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div
+                        class="absolute -z-10 -top-12 -right-12 w-64 h-64 bg-primary-fixed rounded-full blur-3xl opacity-30">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="bg-surface-container-low py-xl" id="servicios">
+            <div class="max-w-max-width mx-auto px-margin-mobile md:px-lg">
+                <div class="text-center space-y-sm mb-lg">
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface">Nuestros Servicios</h2>
+                    <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+                    <p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto pt-sm">
+                        Ofrecemos atención integral para que tu mascota disfrute de una vida saludable y activa.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+                    <!-- Service Card 1 -->
+                    <div
+                        class="bg-surface p-md rounded-xl soft-shadow soft-shadow-hover transition-all duration-300 flex flex-col items-center text-center">
+                        <div
+                            class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center text-primary mb-md">
+                            <span class="material-symbols-outlined text-headline-md">stethoscope</span>
+                        </div>
+                        <h3 class="font-headline-md text-body-md font-bold mb-xs">Clínica Médica</h3>
+                        <p class="text-caption text-on-surface-variant">Consultas generales y diagnóstico preciso para
+                            cada paciente.</p>
+                    </div>
+                    <!-- Service Card 2 -->
+                    <div
+                        class="bg-surface p-md rounded-xl soft-shadow soft-shadow-hover transition-all duration-300 flex flex-col items-center text-center">
+                        <div
+                            class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center text-primary mb-md">
+                            <span class="material-symbols-outlined text-headline-md">precision_manufacturing</span>
+                        </div>
+                        <h3 class="font-headline-md text-body-md font-bold mb-xs">Cirugías</h3>
+                        <p class="text-caption text-on-surface-variant">Quirófano equipado para procedimientos seguros y
+                            controlados.</p>
+                    </div>
+                    <!-- Service Card 3 -->
+                    <div
+                        class="bg-surface p-md rounded-xl soft-shadow soft-shadow-hover transition-all duration-300 flex flex-col items-center text-center">
+                        <div
+                            class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center text-primary mb-md">
+                            <span class="material-symbols-outlined text-headline-md">pill</span>
+                        </div>
+                        <h3 class="font-headline-md text-body-md font-bold mb-xs">Farmacia</h3>
+                        <p class="text-caption text-on-surface-variant">Stock completo de medicamentos de primera línea.
+                        </p>
+                    </div>
+                    <!-- Service Card 4 -->
+                    <div
+                        class="bg-surface p-md rounded-xl soft-shadow soft-shadow-hover transition-all duration-300 flex flex-col items-center text-center">
+                        <div
+                            class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center text-primary mb-md">
+                            <span class="material-symbols-outlined text-headline-md">shield</span>
+                        </div>
+                        <h3 class="font-headline-md text-body-md font-bold mb-xs">Vacunación</h3>
+                        <p class="text-caption text-on-surface-variant">Planes preventivos y calendarios de vacunación
+                            oficiales.</p>
+                    </div>
+                    <!-- Service Card 5 -->
+                    <div
+                        class="bg-surface p-md rounded-xl soft-shadow soft-shadow-hover transition-all duration-300 flex flex-col items-center text-center">
+                        <div
+                            class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center text-primary mb-md">
+                            <span class="material-symbols-outlined text-headline-md">shopping_cart</span>
+                        </div>
+                        <h3 class="font-headline-md text-body-md font-bold mb-xs">Accesorios</h3>
+                        <p class="text-caption text-on-surface-variant">Juguetes, correas y todo lo necesario para su
+                            día a día.</p>
+                    </div>
+                    <!-- Service Card 6 -->
+                    <div
+                        class="bg-surface p-md rounded-xl soft-shadow soft-shadow-hover transition-all duration-300 flex flex-col items-center text-center">
+                        <div
+                            class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center text-primary mb-md">
+                            <span class="material-symbols-outlined text-headline-md">nutrition</span>
+                        </div>
+                        <h3 class="font-headline-md text-body-md font-bold mb-xs">Alimentos</h3>
+                        <p class="text-caption text-on-surface-variant">Nutrición balanceada premium para todas las
+                            edades.</p>
+                    </div>
+                    <!-- Service Card 7 -->
+                    <div
+                        class="bg-surface p-md rounded-xl soft-shadow soft-shadow-hover transition-all duration-300 flex flex-col items-center text-center">
+                        <div
+                            class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center text-primary mb-md">
+                            <span class="material-symbols-outlined text-headline-md">pest_control</span>
+                        </div>
+                        <h3 class="font-headline-md text-body-md font-bold mb-xs">Fumigaciones</h3>
+                        <p class="text-caption text-on-surface-variant">Control de plagas especializado para hogares con
+                            mascotas.</p>
+                    </div>
+                    <!-- Service Card 8 -->
+                    <div
+                        class="bg-surface p-md rounded-xl soft-shadow soft-shadow-hover transition-all duration-300 flex flex-col items-center text-center">
+                        <div
+                            class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center text-primary mb-md">
+                            <span class="material-symbols-outlined text-headline-md">call</span>
+                        </div>
+                        <h3 class="font-headline-md text-body-md font-bold mb-xs">Consulta Rápida</h3>
+                        <p class="text-caption text-on-surface-variant">Resolución de dudas simples vía tele-consulta.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="py-xl bg-white overflow-hidden" id="nosotros">
+            <div
+                class="max-w-max-width mx-auto px-margin-mobile md:px-lg grid grid-cols-1 lg:grid-cols-2 gap-xl items-center">
+                <div class="relative order-2 lg:order-1">
+                    <img alt="Mascotas felices en un hogar tranquilo"
+                        class="rounded-xl soft-shadow object-cover w-full h-[450px]" src="Imagen1-instagram.png" />
+                    <div class="absolute -bottom-6 -right-6 w-40 h-40 bg-accent-yellow rounded-full -z-10 opacity-40">
+                    </div>
+                </div>
+                <div class="space-y-md order-1 lg:order-2">
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface">¿Por qué elegirnos?</h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant">
+                        Más de dos décadas cuidando la salud animal nos han enseñado que la rapidez no debe sacrificar
+                        la calidez humana.
+                    </p>
+                    <div class="space-y-md pt-sm">
+                        <div class="flex gap-md items-start">
+                            <div class="p-2 bg-primary-fixed rounded-lg text-primary">
+                                <span class="material-symbols-outlined">favorite</span>
+                            </div>
+                            <div>
+                                <h4 class="font-headline-md text-body-md font-bold">Atención profesional y cercana</h4>
+                                <p class="text-caption text-on-surface-variant">Sentirás la diferencia desde que entras
+                                    por la puerta.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-md items-start">
+                            <div class="p-2 bg-primary-fixed rounded-lg text-primary">
+                                <span class="material-symbols-outlined">payments</span>
+                            </div>
+                            <div>
+                                <h4 class="font-headline-md text-body-md font-bold">Precios accesibles</h4>
+                                <p class="text-caption text-on-surface-variant">Salud de calidad al alcance de todas las
+                                    familias.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-md items-start">
+                            <div class="p-2 bg-primary-fixed rounded-lg text-primary">
+                                <span class="material-symbols-outlined">speed</span>
+                            </div>
+                            <div>
+                                <h4 class="font-headline-md text-body-md font-bold">Atención rápida</h4>
+                                <p class="text-caption text-on-surface-variant">Minimizamos tiempos de espera para
+                                    reducir el estrés animal.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-md items-start">
+                            <div class="p-2 bg-primary-fixed rounded-lg text-primary">
+                                <span class="material-symbols-outlined">handshake</span>
+                            </div>
+                            <div>
+                                <h4 class="font-headline-md text-body-md font-bold">Compromiso total</h4>
+                                <p class="text-caption text-on-surface-variant">Seguimiento constante de cada caso
+                                    clínico.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="bg-surface-container py-xl">
+            <div class="max-w-max-width mx-auto px-margin-mobile md:px-lg">
+                <h2 class="font-headline-lg text-headline-lg text-on-surface text-center mb-xl">Lo que dicen nuestros
+                    clientes</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+                    <div class="bg-white p-md rounded-xl soft-shadow border border-outline-variant/30 italic">
+                        <div class="flex gap-xs text-primary mb-sm">
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                        <p class="font-body-md mb-md text-on-surface-variant">"Excelente atención. Muy recomendable por
+                            su profesionalismo y la calidez con la que tratan a los perritos."</p>
+                        <div class="font-label-md text-primary">— Maria G.</div>
+                    </div>
+                    <div class="bg-white p-md rounded-xl soft-shadow border border-outline-variant/30 italic">
+                        <div class="flex gap-xs text-primary mb-sm">
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                        <p class="font-body-md mb-md text-on-surface-variant">"La farmacia es muy completa y siempre me
+                            asesoran con la mejor voluntad. Gracias por cuidar a mi gato."</p>
+                        <div class="font-label-md text-primary">— Juan Pablo R.</div>
+                    </div>
+                    <div class="bg-white p-md rounded-xl soft-shadow border border-outline-variant/30 italic">
+                        <div class="flex gap-xs text-primary mb-sm">
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined"
+                                style="font-variation-settings: 'FILL' 1;">star</span>
+                        </div>
+                        <p class="font-body-md mb-md text-on-surface-variant">"Son rápidos y eficaces. Los llevé por una
+                            emergencia y supieron resolverlo de inmediato."</p>
+                        <div class="font-label-md text-primary">— Lucía M.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Productos Destacados -->
+        <section class="py-xl bg-white" id="tienda">
+            <div class="max-w-max-width mx-auto px-margin-mobile md:px-lg">
+                <div class="flex justify-between items-end mb-lg">
+                    <div class="space-y-xs">
+                        <h2 class="font-headline-lg text-headline-lg text-on-surface">Productos Destacados</h2>
+                        <p class="text-on-surface-variant">Lo mejor para el cuidado y bienestar de tu mejor amigo.</p>
+                    </div>
+                    <a class="hidden md:flex items-center gap-xs text-primary font-bold hover:underline"
+                        href="tienda.html">
+                        Ver toda la tienda
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </a>
+                </div>
+                <div class="flex overflow-x-auto pb-lg gap-md snap-x scrollbar-hide">
+                    <div
+                        class="min-w-[280px] snap-start bg-surface-container-low p-md rounded-xl border border-outline-variant/30">
+                        <div class="aspect-square bg-white rounded-lg mb-sm flex items-center justify-center">
+                            <span class="material-symbols-outlined text-[48px] text-primary/40">restaurant</span>
+                        </div>
+                        <h3 class="font-bold text-body-md">Alimento Premium</h3>
+                        <p class="text-caption text-on-surface-variant mb-md">Nutrición balanceada de alta gama.</p>
+                        <button
+                            class="w-full py-2 bg-primary text-on-primary rounded-lg text-label-md font-bold">Comprar</button>
+                    </div>
+                    <div
+                        class="min-w-[280px] snap-start bg-surface-container-low p-md rounded-xl border border-outline-variant/30">
+                        <div class="aspect-square bg-white rounded-lg mb-sm flex items-center justify-center">
+                            <span class="material-symbols-outlined text-[48px] text-primary/40">checkroom</span>
+                        </div>
+                        <h3 class="font-bold text-body-md">Collares y Accesorios</h3>
+                        <p class="text-caption text-on-surface-variant mb-md">Estilo y seguridad para paseos.</p>
+                        <button
+                            class="w-full py-2 bg-primary text-on-primary rounded-lg text-label-md font-bold">Comprar</button>
+                    </div>
+                    <div
+                        class="min-w-[280px] snap-start bg-surface-container-low p-md rounded-xl border border-outline-variant/30">
+                        <div class="aspect-square bg-white rounded-lg mb-sm flex items-center justify-center">
+                            <span class="material-symbols-outlined text-[48px] text-primary/40">medical_services</span>
+                        </div>
+                        <h3 class="font-bold text-body-md">Medicamentos</h3>
+                        <p class="text-caption text-on-surface-variant mb-md">Farmacia veterinaria completa.</p>
+                        <button
+                            class="w-full py-2 bg-primary text-on-primary rounded-lg text-label-md font-bold">Comprar</button>
+                    </div>
+                    <div
+                        class="min-w-[280px] snap-start bg-primary-fixed flex flex-col items-center justify-center p-md rounded-xl text-center">
+                        <span class="material-symbols-outlined text-[64px] text-primary mb-md">shopping_bag</span>
+                        <h3 class="font-bold text-headline-md text-primary">Ver tienda completa</h3>
+                        <p class="text-caption text-on-primary-fixed-variant mb-lg">Explora nuestro catálogo completo.
+                        </p>
+                        <a class="bg-primary text-white px-6 py-3 rounded-full font-bold"
+                            href="tienda.html">Explorar</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Appointment CTA -->
+        <section class="py-xl">
+            <div class="max-w-max-width mx-auto px-margin-mobile md:px-lg">
+                <div class="bg-primary rounded-xl p-lg text-center text-white soft-shadow relative overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.1),transparent)]">
+                    </div>
+                    <div class="relative z-10 space-y-md">
+                        <h2 class="font-headline-lg text-headline-lg">¿Tu mascota necesita atención?</h2>
+                        <p class="font-body-lg text-body-lg text-primary-fixed max-w-2xl mx-auto">No esperes más. Agendá
+                            un turno rápido o hacenos tu consulta por WhatsApp ahora mismo.</p>
+                        <div class="flex flex-col sm:flex-row justify-center gap-md pt-sm">
+                            <a class="bg-accent-yellow text-on-accent-yellow px-10 py-4 rounded-lg font-bold text-label-md hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-base"
+                                href="#">
+                                <span class="material-symbols-outlined">calendar_month</span>
+                                Reservar Cita Online
+                            </a>
+                            <a class="bg-white/20 backdrop-blur-sm text-white border border-white/30 px-10 py-4 rounded-lg font-bold text-label-md hover:bg-white/30 transition-all inline-flex items-center gap-base"
+                                href="https://wa.me/543541590213" target="_blank">
+                                <span class="material-symbols-outlined">smartphone</span>
+                                Chat por WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location & Contact -->
+        <section class="py-xl" id="contacto">
+            <div class="max-w-max-width mx-auto px-margin-mobile md:px-lg grid grid-cols-1 lg:grid-cols-2 gap-xl">
+                <div class="space-y-lg">
+                    <div class="bg-surface-container-high p-md rounded-xl">
+                        <h3 class="font-headline-md text-headline-md text-primary mb-md">Horarios de Atención</h3>
+                        <ul class="space-y-sm">
+                            <li class="flex justify-between border-b border-outline-variant pb-xs">
+                                <span class="font-bold">Lunes a Viernes</span>
+                                <span>09:00 - 20:00</span>
+                            </li>
+                            <li class="flex justify-between border-b border-outline-variant pb-xs">
+                                <span class="font-bold">Sábados</span>
+                                <span>09:00 - 13:00</span>
+                            </li>
+                            <li class="flex justify-between pb-xs text-error">
+                                <span class="font-bold">Domingos y Feriados</span>
+                                <span>Cerrado</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="space-y-md">
+                        <div class="flex gap-md">
+                            <span class="material-symbols-outlined text-primary">location_on</span>
+                            <div>
+                                <p class="font-bold">Nuestra Ubicación</p>
+                                <p class="text-on-surface-variant">Av. Córdoba 1388, X5152 Villa Carlos Paz, Córdoba</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-md">
+                            <span class="material-symbols-outlined text-primary">phone_iphone</span>
+                            <div>
+                                <p class="font-bold">Teléfono de Contacto</p>
+                                <p class="text-on-surface-variant">3541 590213</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mapa de Google Maps -->
+                <div class="h-[400px] bg-surface-variant rounded-xl overflow-hidden soft-shadow">
+                    <iframe
+                        src="https://www.google.com/maps?q=Av.+C%C3%B3rdoba+1388,+X5152+Villa+Carlos+Paz,+C%C3%B3rdoba,+Argentina&output=embed"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Ubicación Veterinaria La Liebre y la Tortuga">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer inyectado desde js/componentes.js -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Floating WhatsApp FAB -->
+    <a class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all duration-300"
+        href="https://wa.me/543541590213" target="_blank">
+        <svg fill="currentColor" height="32" viewBox="0 0 16 16" width="32" xmlns="http://www.w3.org/2000/svg">
+            <path
+                d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93a7.898 7.898 0 0 0-2.327-5.607zM7.994 14.52a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z" />
+        </svg>
+    </a>
+
+    <!-- Componentes compartidos (navbar + footer) -->
+    <script src="js/componentes.js"></script>
+
+    <!-- Scripts propios de esta página -->
+    <script>
+        // CTA interactions
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                console.log('Action triggered');
+            });
+        });
+    </script>
+</body>
+
+</html>
